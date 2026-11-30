@@ -1,5 +1,15 @@
 > **Project Docs:** [Architecture](docs/ARCHITECTURE.md) · [Submission Guide & Results](docs/SUBMISSION_README.md)
 
+## How to run
+
+- **Requirements:** Python 3.9+, no installs (standard library only)
+- **Score the agent:** `python evaluate.py --agent agent/agent.py`
+- **Run unit tests:** `python agent/test_parser_and_agent.py`
+- **Interactive CLI demo:** `python agent/demo.py`
+- **Local web UI:** `python ui/server.py`, then open `http://127.0.0.1:8000`
+
+---
+
 # Anticipatory Commerce: starter kit
 
 Techfest, IIT Bombay 2026–27, Problem Statement 1.
