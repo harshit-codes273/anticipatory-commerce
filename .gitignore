@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyc
+
+# Environment & secrets
+.env
+.env.*
+
+# Backups & frozen snapshots
+outputs/backup_phase3/
+outputs/frozen_v1/
+outputs/frozen_v1_before_noise_fix/
+outputs/frozen_v2/
+outputs/ui_before_redesign/

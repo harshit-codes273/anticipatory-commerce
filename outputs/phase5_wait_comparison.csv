@@ -1,0 +1,3 @@
+wait_words,score,accuracy,wrong_commits,early_words,early_share_pct,searches_per_req,code_mixed,correction,late_constraint,plain
+1,44.2,1.0,1,1.17,8.4,1.23,44.9,41.7,42.4,45.4
+2,42.2,1.0,0,0.58,4.1,1.09,42.2,42.1,41.1,42.6

@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Anticipatory Commerce</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main class="page">
+    <header class="masthead">
+      <div class="masthead-top">
+        <div>
+          <h1>Anticipatory Commerce</h1>
+          <p class="subtitle">Live shopping assistant that understands your request as you type or speak.</p>
+        </div>
+        <div class="view-switch" role="tablist" aria-label="View mode">
+          <button id="tab-shop" class="switch-btn active" type="button">Shop</button>
+          <button id="tab-how" class="switch-btn" type="button">How it works</button>
+        </div>
+      </div>
+    </header>
+
+    <section class="panel compact-panel">
+      <div class="input-bar">
+        <input id="request-input" type="text" value="I want black Pacevo running shoes size nine under four thousand for my brother please" placeholder="Type a shopping request...">
+        <button id="btn-play" class="btn btn-primary" type="button">Find</button>
+        <button id="btn-step" class="btn how-only hidden" type="button">Step</button>
+        <button id="btn-reset" class="btn" type="button">Reset</button>
+      </div>
+
+      <div class="meta-controls">
+        <div class="samples-row">
+          <span class="samples-label">Try:</span>
+          <button class="sample-btn" type="button" data-text="I want black Pacevo running shoes size nine under four thousand for my brother please">Plain</button>
+          <button class="sample-btn" type="button" data-text="hi, I want Kudova slides in black, budget eight hundred, size 8, I mean size 7 for my brother">Correction</button>
+          <button class="sample-btn" type="button" data-text="I need floaters in olive, budget one thousand, size 9 UK. and from Strydo please">Late constraint</button>
+          <button class="sample-btn" type="button" data-text="mere liye grey rucksack Urbanyx brand pandrah sau se kam chahiye">Hinglish</button>
+          <button class="sample-btn" type="button" data-text="shoe blacke size 12 under 5k">No exact match</button>
+          <button class="sample-btn" type="button" data-text="black guitar under 5k">Not understood</button>
+        </div>
+        <div class="speed-control how-only hidden">
+          <label for="speed-range">Speed: <span id="speed-label">600 ms</span>/word</label>
+          <input id="speed-range" type="range" min="100" max="1200" step="50" value="600">
+        </div>
+      </div>
+    </section>
+
+    <!-- SHOP VIEW (default) -->
+    <section id="view-shop">
+      <div class="grid-two">
+        <div class="panel">
+          <div class="section-label">Words So Far</div>
+          <p id="shop-words" class="words-stream">—</p>
+
+          <div class="section-label sub-label">Result</div>
+          <div id="shop-waiting" class="shop-placeholder">Press Find to start reading your request.</div>
+          <div id="shop-early-box" class="result-box hidden"></div>
+          <div id="shop-status-box" class="hidden">
+            <p id="shop-status-msg" class="final-message"></p>
+            <p id="shop-typos" class="final-note hidden"></p>
+            <div id="shop-alts-box" class="hidden">
+              <div class="section-label sub-label">Closest Options</div>
+              <table class="plain-table">
+                <thead>
+                  <tr>
+                    <th>Product</th>
+                    <th>Price</th>
+                    <th>What differs</th>
+                  </tr>
+                </thead>
+                <tbody id="shop-alts-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="section-label">Understood Details</div>
+          <table class="plain-table">
+            <tbody id="shop-details-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS VIEW -->
+    <section id="view-how" class="hidden">
+      <div class="grid-two">
+        <!-- Left column: Words + Final Result (visible without scrolling at 1366x768) -->
+        <div class="panel">
+          <div class="section-label">Words So Far</div>
+          <p id="how-words" class="words-stream">—</p>
+
+          <div class="section-label sub-label">Final Result</div>
+          <div id="how-final-empty" class="shop-placeholder">Runs after the last word.</div>
+          <div id="final-section" class="hidden">
+            <div class="final-header">
+              <span class="final-status-label">Status:</span>
+              <span id="final-status" class="final-status-value"></span>
+              <span id="final-when" class="decided-when"></span>
+            </div>
+            <p id="final-message" class="final-message"></p>
+            <p id="final-typos" class="final-note hidden"></p>
+            <p id="final-unknown" class="final-note hidden"></p>
+            <div id="selected-product" class="result-box hidden"></div>
+            <div id="alternatives-box" class="hidden">
+              <div class="section-label sub-label">Closest Alternatives</div>
+              <table class="plain-table">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Product</th>
+                    <th>Size</th>
+                    <th>Price</th>
+                    <th>Difference</th>
+                  </tr>
+                </thead>
+                <tbody id="alternatives-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right column: Live State + Filters + Small Word-by-Word Log -->
+        <div class="col-stack">
+          <div class="panel">
+            <div class="section-label">Live State</div>
+            <div class="metrics-row">
+              <div class="metric">
+                <span class="metric-name">Action</span>
+                <span id="live-action" class="metric-val">—</span>
+              </div>
+              <div class="metric">
+                <span class="metric-name">Confidence</span>
+                <span id="live-conf" class="metric-val">0.00</span>
+              </div>
+              <div class="metric">
+                <span class="metric-name">Searches</span>
+                <span id="live-searches" class="metric-val">0</span>
+              </div>
+            </div>
+            <table class="plain-table sub-table">
+              <tbody id="filters-body"></tbody>
+            </table>
+          </div>
+
+          <div class="panel">
+            <div class="section-label">Word-by-Word Log</div>
+            <div class="table-wrap trace-scroll">
+              <table class="plain-table">
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>Word</th>
+                    <th>What changed</th>
+                    <th>Action</th>
+                    <th>Searches</th>
+                  </tr>
+                </thead>
+                <tbody id="trace-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>

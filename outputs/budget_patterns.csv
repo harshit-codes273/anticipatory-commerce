@@ -1,0 +1,17 @@
+pattern,request_count
+number words (hundred/thousand),77
+under X,48
+"decimal/int k (e.g. 1.5k, 4k)",42
+not more than X,28
+max X,27
+up to X,27
+budget X,27
+within X,26
+below X,23
+less than X,22
+Rs. / rs / ₹ symbol,22
+rupees word,15
+Hindi number words (sau/hazaar/dhai/saadhe/pandrah/satrah/paanch/teen),7
+X tak (Hindi),4
+X se kam (Hindi),3
+X ke andar (Hindi),1
