@@ -6,120 +6,143 @@
   <title>Anticipatory Commerce</title>
   <link rel="stylesheet" href="/style.css">
 </head>
-<body>
-  <main class="page shop-page">
-    <header class="shop-masthead">
-      <div>
-        <h1>Anticipatory Commerce</h1>
-      </div>
-    </header>
-
-    <section class="search-hero">
-      <form id="shop-form" class="hero-form">
-        <label for="request-input" class="sr-only">What are you looking for?</label>
-        <input id="request-input" class="hero-input" type="text" placeholder="Start typing, e.g. I want black Pacevo running shoes size 9 under 4000" autocomplete="off">
-        <button id="btn-find" class="btn btn-primary hero-btn" type="submit">Find</button>
-        <button id="btn-clear" class="btn hero-btn" type="button">Clear</button>
-      </form>
-
-      <div class="hero-examples">
-        <span class="samples-label">Try:</span>
-        <button class="sample-btn" type="button" data-text="I want black Pacevo running shoes size nine under four thousand">Exact early commit</button>
-        <button class="sample-btn" type="button" data-text="black sneakers">black sneakers</button>
-        <button class="sample-btn" type="button" data-text="white sneakers">white sneakers</button>
-        <button class="sample-btn" type="button" data-text="black shoes chahiye">black shoes chahiye</button>
-        <button class="sample-btn" type="button" data-text="red colour ka t-shirt">red colour ka t-shirt</button>
-        <button class="sample-btn" type="button" data-text="size 8 ke shoes">size 8 ke shoes</button>
-        <button class="sample-btn" type="button" data-text="under 2000 sneakers">under 2000 sneakers</button>
-      </div>
-    </section>
-
-    <!-- Live Product Funnel & Entailment Gate Status -->
-    <section id="funnel-section" class="funnel-panel">
-      <div class="funnel-header">
-        <div class="funnel-title-group">
-          <span class="section-label">Live Catalogue Funnel</span>
-          <span id="funnel-summary" class="funnel-summary">1,074 products in catalogue</span>
+<body class="desk-body">
+  <div class="desk-shell">
+    <!-- Top Masthead -->
+    <header class="desk-header">
+      <div class="desk-brand">
+        <span class="desk-mark" aria-hidden="true">AC</span>
+        <div>
+          <h1>Anticipatory Commerce</h1>
         </div>
+      </div>
+      <div class="desk-header-right">
+        <span class="desk-index-label">Catalogue · 1,074 Products</span>
         <div id="gate-badge" class="gate-badge gate-waiting">
           <span class="gate-dot" aria-hidden="true"></span>
           <span id="gate-badge-text">WAITING</span>
         </div>
       </div>
+    </header>
 
-      <div id="funnel-track" class="funnel-track" aria-live="polite">
-        <div class="funnel-stage">
-          <div class="funnel-count">1074</div>
-          <div class="funnel-tag">All products</div>
-        </div>
-      </div>
+    <!-- Two-column asymmetric desk -->
+    <div class="desk-grid">
+      <!-- LEFT RAIL: Search + Quick Prompts + Understood + Live Funnel -->
+      <aside class="desk-rail">
+        <section class="rail-block">
+          <label for="request-input" class="rail-heading">What are you looking for?</label>
+          <form id="shop-form" class="rail-form">
+            <input id="request-input" class="rail-input" type="text" placeholder="e.g. black Pacevo running shoes size 9 under 4000" autocomplete="off">
+            <div class="rail-actions">
+              <button id="btn-find" class="btn btn-primary rail-btn" type="submit">Find</button>
+              <button id="btn-clear" class="btn rail-btn" type="button">Clear</button>
+            </div>
+          </form>
+        </section>
 
-      <div class="funnel-bar-bg" aria-hidden="true">
-        <div id="funnel-bar-fill" class="funnel-bar-fill" style="width: 100%;"></div>
-      </div>
-    </section>
+        <!-- Understood Details -->
+        <section id="understood-section" class="rail-block hidden">
+          <div class="rail-heading">Understood Filters</div>
+          <div id="understood-chips" class="chips-row"></div>
+        </section>
 
-    <!-- Understood Details -->
-    <section id="understood-section" class="understood-bar hidden">
-      <span class="understood-label">Understood:</span>
-      <div id="understood-chips" class="chips-row"></div>
-    </section>
-
-    <!-- Live Recommendation Area -->
-    <section class="shop-result-area" aria-live="polite">
-      <div id="shop-empty" class="empty-state">
-        <p class="empty-title">Start typing what you are looking for.</p>
-        <p class="empty-hint">Results narrow down in real time after every word — supports English and Hindi-English queries.</p>
-      </div>
-
-      <!-- Committed Unique Product (Gate = COMMIT) -->
-      <article id="catalogue-entry" class="catalogue-entry hidden">
-        <div id="entry-visual" class="product-visual product-visual-lg" aria-hidden="true"></div>
-        <div class="entry-main">
-          <div class="entry-meta">
-            <span id="entry-brand" class="entry-brand"></span>
-            <span id="entry-category" class="entry-category"></span>
-            <span id="entry-early-note" class="early-note hidden">Committed before you finished typing</span>
+        <!-- Live Narrowing Funnel -->
+        <section id="funnel-section" class="rail-block">
+          <div class="rail-funnel-head">
+            <span class="rail-heading">Catalogue Funnel</span>
+            <span id="funnel-summary" class="funnel-summary">1,074 products</span>
           </div>
-          <h2 id="entry-title" class="entry-title"></h2>
-          <p id="entry-desc" class="entry-desc"></p>
-          <div class="entry-specs">
-            <span class="spec-item">
-              <span id="entry-swatch" class="colour-swatch" aria-hidden="true"></span>
-              <span id="entry-colour"></span>
-            </span>
-            <span class="spec-sep" aria-hidden="true">·</span>
-            <span id="entry-size" class="spec-item"></span>
+          <div id="funnel-track" class="funnel-track" aria-live="polite">
+            <div class="funnel-stage">
+              <div class="funnel-count">1074</div>
+              <div class="funnel-tag">All products</div>
+            </div>
           </div>
-          <ul id="entry-reasons" class="commit-reasons hidden"></ul>
-        </div>
-        <div class="entry-price-col">
-          <span id="entry-price" class="entry-price"></span>
-        </div>
-      </article>
+          <div class="funnel-bar-bg" aria-hidden="true">
+            <div id="funnel-bar-fill" class="funnel-bar-fill" style="width: 100%;"></div>
+          </div>
+        </section>
 
-      <!-- Multiple Matching Products (Gate = WAITING) -->
-      <div id="live-matches-box" class="matches-section hidden">
-        <div class="matches-header">
-          <span id="live-matches-title" class="section-label">Matching Products</span>
-          <span id="live-matches-hint" class="matches-hint">Keep typing to narrow down to 1 product</span>
+        <!-- Quick Prompts -->
+        <section class="rail-block">
+          <div class="rail-heading">Sample Queries</div>
+          <div class="rail-samples">
+            <button class="sample-btn rail-sample" type="button" data-text="I want black Pacevo running shoes size nine under four thousand">Exact early commit</button>
+            <button class="sample-btn rail-sample" type="button" data-text="black sneakers">black sneakers</button>
+            <button class="sample-btn rail-sample" type="button" data-text="white sneakers">white sneakers</button>
+            <button class="sample-btn rail-sample" type="button" data-text="black shoes chahiye">black shoes chahiye</button>
+            <button class="sample-btn rail-sample" type="button" data-text="red colour ka t-shirt">red colour ka t-shirt</button>
+            <button class="sample-btn rail-sample" type="button" data-text="size 8 ke shoes">size 8 ke shoes</button>
+            <button class="sample-btn rail-sample" type="button" data-text="under 2000 sneakers">under 2000 sneakers</button>
+          </div>
+        </section>
+      </aside>
+
+      <!-- RIGHT STAGE: Results -->
+      <main class="desk-stage" aria-live="polite">
+        <div id="shop-empty" class="desk-empty">
+          <p class="empty-title">Start typing your request on the left.</p>
+          <p class="empty-hint">Products narrow down after every word — supports English, Hindi-English, and mid-sentence corrections.</p>
+          <div class="store-directory">
+            <div class="rail-heading">In This Store</div>
+            <div class="directory-grid">
+              <span>Running Shoes</span><span>Sneakers</span><span>Sandals</span><span>Jeans</span>
+              <span>Track Pants</span><span>Shirts</span><span>T-Shirts</span><span>Hoodies</span>
+              <span>Jackets</span><span>Kurtas</span><span>Dresses</span><span>Backpacks</span>
+              <span>Caps</span><span>Headphones</span><span>Wallets</span><span>Watches</span>
+            </div>
+          </div>
         </div>
-        <div id="live-matches-grid" class="matches-grid"></div>
-      </div>
 
-      <!-- Status message for no exact match or not understood -->
-      <div id="shop-status-box" class="status-panel hidden">
-        <p id="shop-status-msg" class="status-msg"></p>
-        <p id="shop-typos" class="final-note hidden"></p>
-      </div>
+        <!-- Committed Unique Product -->
+        <article id="catalogue-entry" class="catalogue-entry desk-featured hidden">
+          <div id="entry-visual" class="product-visual product-visual-lg" aria-hidden="true"></div>
+          <div class="entry-main">
+            <div class="entry-meta">
+              <span id="entry-brand" class="entry-brand"></span>
+              <span id="entry-category" class="entry-category"></span>
+              <span id="entry-early-note" class="early-note hidden">Committed before you finished typing</span>
+            </div>
+            <h2 id="entry-title" class="entry-title"></h2>
+            <p id="entry-desc" class="entry-desc"></p>
+            <div class="entry-specs">
+              <span class="spec-item">
+                <span id="entry-swatch" class="colour-swatch" aria-hidden="true"></span>
+                <span id="entry-colour"></span>
+              </span>
+              <span class="spec-sep" aria-hidden="true">·</span>
+              <span id="entry-size" class="spec-item"></span>
+            </div>
+            <ul id="entry-reasons" class="commit-reasons hidden"></ul>
+          </div>
+          <div class="entry-price-col">
+            <span id="entry-price" class="entry-price"></span>
+          </div>
+        </article>
 
-      <!-- Closest options when 0 exact matches -->
-      <div id="shop-alts-box" class="alts-section hidden">
-        <div class="section-label">Closest Options — Not an Exact Match</div>
-        <div id="shop-alts-grid" class="alts-grid"></div>
-      </div>
-    </section>
-  </main>
+        <!-- Multiple Matching Products -->
+        <div id="live-matches-box" class="matches-section hidden">
+          <div class="matches-header">
+            <span id="live-matches-title" class="section-label">Matching Products</span>
+            <span id="live-matches-hint" class="matches-hint">Keep typing to narrow down to 1 product</span>
+          </div>
+          <div id="live-matches-grid" class="matches-grid"></div>
+        </div>
+
+        <!-- Status message for no exact match or not understood -->
+        <div id="shop-status-box" class="status-panel hidden">
+          <p id="shop-status-msg" class="status-msg"></p>
+          <p id="shop-typos" class="final-note hidden"></p>
+        </div>
+
+        <!-- Closest options when 0 exact matches -->
+        <div id="shop-alts-box" class="alts-section hidden">
+          <div class="section-label">Closest Options — Not an Exact Match</div>
+          <div id="shop-alts-grid" class="alts-grid"></div>
+        </div>
+      </main>
+    </div>
+  </div>
   <script src="/shop.js"></script>
 </body>
 </html>
