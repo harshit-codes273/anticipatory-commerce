@@ -461,7 +461,12 @@
       const res = await fetch("/api/step", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ session_id: sessionId, word: word, is_last: false }),
+        body: JSON.stringify({
+          session_id: sessionId,
+          word: word,
+          history: sentWords,
+          is_last: false,
+        }),
       });
       const stepData = await res.json();
       if (stepData.error || seq !== requestSeq) return;

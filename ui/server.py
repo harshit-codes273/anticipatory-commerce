@@ -369,8 +369,28 @@ class RequestHandler(BaseHTTPRequestHandler):
             sid = data.get("session_id")
             sess = SESSIONS.get(sid)
             if not sess:
-                self._send_json({"error": "Invalid or expired session"}, status=404)
-                return
+                # Reconstruct session if running in a stateless serverless instance
+                history = data.get("history")
+                if isinstance(history, list):
+                    tools = Tools()
+                    agent = Agent(tools)
+                    agent.start(f"ui-{str(sid or 'anon')[:8]}")
+                    sess = {
+                        "agent": agent,
+                        "tools": tools,
+                        "planned_words": list(history),
+                        "words": [],
+                        "committed": None,
+                        "commit_step": None,
+                        "prev_filters": {},
+                    }
+                    for hw in history:
+                        _step_one(sess, str(hw), False)
+                    if sid:
+                        SESSIONS[sid] = sess
+                else:
+                    self._send_json({"error": "Invalid or expired session"}, status=404)
+                    return
 
             if "word" in data and data["word"] is not None:
                 word = str(data["word"]).strip()
