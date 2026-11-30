@@ -10,6 +10,7 @@ Usage:
     python ui/server.py
 """
 import json
+import os
 import sys
 import uuid
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -505,11 +506,13 @@ class RequestHandler(BaseHTTPRequestHandler):
 
 
 def main():
-    port = PORT
+    env_port = os.environ.get("PORT")
+    host = "0.0.0.0" if env_port else HOST
+    port = int(env_port) if env_port else PORT
     if len(sys.argv) > 1 and sys.argv[1].isdigit():
         port = int(sys.argv[1])
-    server = ThreadingHTTPServer((HOST, port), RequestHandler)
-    print(f"Serving Anticipatory Commerce UI at http://{HOST}:{port}")
+    server = ThreadingHTTPServer((host, port), RequestHandler)
+    print(f"Serving Anticipatory Commerce UI at http://{host}:{port}")
     print("Press Ctrl+C to stop.")
     try:
         server.serve_forever()

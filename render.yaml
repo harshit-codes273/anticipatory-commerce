@@ -1,0 +1,7 @@
+services:
+  - type: web
+    name: anticipatory-commerce
+    runtime: python
+    buildCommand: ""
+    startCommand: python ui/server.py
+    plan: free
