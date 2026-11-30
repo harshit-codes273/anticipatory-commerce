@@ -108,8 +108,6 @@ python evaluate.py --agent agent/agent.py --log outputs/submission/dev_results.j
 │   ├── shop.html                # Editorial catalogue UI
 │   ├── shop.js                  # Live word-by-word client (uses /api/start, /api/step, /api/finish)
 │   └── style.css                # Print-inspired stylesheet
-├── api/
-│   └── index.py                 # Vercel Python serverless wrapper
 ├── outputs/
 │   ├── submission/
 │   │   ├── dev_results.jsonl    # Final per-request predictions on dev.jsonl
@@ -124,6 +122,5 @@ python evaluate.py --agent agent/agent.py --log outputs/submission/dev_results.j
 ├── dev.jsonl                    # 300-request development set (starter file)
 ├── search.py                    # Local catalogue search (starter file)
 ├── evaluate.py                  # Official scoring harness & baseline (starter file)
-├── render.yaml                  # Render deployment blueprint
-└── vercel.json                  # Vercel deployment configuration
+└── render.yaml                  # Render deployment blueprint
 ```
