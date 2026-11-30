@@ -131,12 +131,16 @@ COLOUR_WORDS = {
     "beige": "beige",
     "black": "black",
     "kaala": "black",
+    "kala": "black",
     "blue": "blue",
+    "neela": "blue",
+    "nila": "blue",
     "brown": "brown",
     "bhura": "brown",
     "gold": "gold",
     "golden": "gold",
     "green": "green",
+    "hara": "green",
     "grey": "grey",
     "gray": "grey",
     "maroon": "maroon",
@@ -146,10 +150,14 @@ COLOUR_WORDS = {
     "gulabi": "pink",
     "red": "red",
     "laal": "red",
+    "lal": "red",
     "silver": "silver",
     "tan": "tan",
     "white": "white",
+    "safed": "white",
     "yellow": "yellow",
+    "peela": "yellow",
+    "pila": "yellow",
 }
 
 BRAND_PHRASES = {
@@ -273,7 +281,8 @@ FILLER_WORDS = {
     "other", "in", "by", "of", "on", "at", "to", "a", "an", "is", "are",
     "do", "you", "me", "i", "it", "if", "can", "get", "one", "my", "its",
     "it's", "i'm", "i'd", "um", "uh", "hmm", "has", "be", "as", "and", "or",
-    "too", "any", "oh", "ka", "na",
+    "too", "any", "oh", "ka", "ke", "ki", "me", "mein", "na", "wali", "wale",
+    "chahie", "batao", "dikha", "dena", "kuch", "koi", "rang", "rs",
 }
 
 # Filter cue words (not values themselves, but signal a filter)

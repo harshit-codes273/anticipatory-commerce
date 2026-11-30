@@ -260,5 +260,104 @@ class TestPriceAndFootwear(unittest.TestCase):
             self.assertEqual(alt["product"]["category"], "jeans")
 
 
+class TestLiveTypingAndEntailmentGate(unittest.TestCase):
+    def _run_ui_words(self, words):
+        sys.path.insert(0, str(ROOT / "ui"))
+        import server as ui_server
+
+        tools = Tools()
+        agent = Agent(tools)
+        agent.start("test-ui-live")
+        sess = {
+            "agent": agent,
+            "tools": tools,
+            "planned_words": list(words),
+            "words": [],
+            "committed": None,
+            "commit_step": None,
+            "prev_filters": {},
+            "filter_order": [],
+        }
+        steps = []
+        for i, w in enumerate(words):
+            steps.append(ui_server._step_one(sess, w, is_last=(i + 1 == len(words))))
+        return steps
+
+    def test_live_funnel_and_exact_one_commit(self):
+        words = "I want black Pacevo running shoes size nine under four thousand".split()
+        steps = self._run_ui_words(words)
+
+        # Starts at full catalogue, narrows down, and commits at word 8 ("nine") when count == 1
+        self.assertEqual(steps[0]["total_count"], 1074)
+        self.assertEqual(steps[0]["gate_status"], "WAITING")
+        self.assertEqual(steps[2]["filters"]["colour"], "black")
+        self.assertGreater(steps[2]["matching_count"], 1)
+        self.assertEqual(steps[2]["gate_status"], "WAITING")
+
+        # At word 8 ("nine"), exactly 1 product remains -> COMMIT before sentence ends
+        self.assertEqual(steps[7]["matching_count"], 1)
+        self.assertEqual(steps[7]["gate_status"], "COMMIT")
+        self.assertIsNotNone(steps[7]["committed_product"])
+        self.assertEqual(steps[7]["funnel"][0]["count"], 1074)
+        self.assertEqual(steps[7]["funnel"][-1]["count"], 1)
+
+    def test_live_correction_invalidates_prior_commit(self):
+        # First narrows to 1 product, then a correction changes the constraint
+        words = "I want black Pacevo running shoes size nine under 100".split()
+        steps = self._run_ui_words(words)
+        self.assertEqual(steps[7]["gate_status"], "COMMIT")
+        self.assertIsNotNone(steps[7]["committed_product"])
+
+        # After "under 100", 0 products match -> commit is immediately cancelled
+        self.assertEqual(steps[-1]["matching_count"], 0)
+        self.assertEqual(steps[-1]["gate_status"], "NO_MATCH")
+        self.assertIsNone(steps[-1]["committed_product"])
+
+    def test_live_colour_replacement_black_to_white_sneakers(self):
+        steps_black = self._run_ui_words("black sneakers".split())
+        steps_white = self._run_ui_words("white sneakers".split())
+        self.assertEqual(steps_black[-1]["filters"]["colour"], "black")
+        self.assertEqual(steps_white[-1]["filters"]["colour"], "white")
+        self.assertTrue(all(m["colour"] == "white" for m in steps_white[-1]["matches"]))
+
+    def test_late_constraint_and_zero_matches(self):
+        steps = self._run_ui_words(
+            "I need floaters in olive budget one thousand size 9 UK and from Strydo".split()
+        )
+        self.assertEqual(steps[-1]["filters"]["brand"], "Strydo")
+        self.assertGreaterEqual(steps[-1]["matching_count"], 1)
+
+        zero_steps = self._run_ui_words("black Strydo running shoes size 9 under 500".split())
+        self.assertEqual(zero_steps[-1]["matching_count"], 0)
+        self.assertEqual(zero_steps[-1]["gate_status"], "NO_MATCH")
+        self.assertIsNone(zero_steps[-1]["committed_product"])
+
+    def test_hinglish_code_mixed_queries(self):
+        f1, _, c1 = parse_words("black shoes chahiye".split(), return_candidates=True)
+        self.assertEqual(f1["colour"], "black")
+        self.assertEqual(c1, ("running shoes", "sneakers"))
+
+        f2, _ = parse_words("under 2000 sneakers".split())
+        self.assertEqual(f2["category"], "sneakers")
+        self.assertEqual(f2["max_price"], 2000)
+
+        f3, _ = parse_words("red colour ka t-shirt".split())
+        self.assertEqual(f3["colour"], "red")
+        self.assertEqual(f3["category"], "t-shirts")
+
+        f4, _, c4 = parse_words("size 8 ke shoes".split(), return_candidates=True)
+        self.assertEqual(f4["size"], "8")
+        self.assertEqual(c4, ("running shoes", "sneakers"))
+
+    def test_only_shop_routes_served(self):
+        sys.path.insert(0, str(ROOT / "ui"))
+        import server as ui_server
+
+        self.assertIn("/", ui_server.STATIC_FILES)
+        self.assertNotIn("/details", ui_server.STATIC_FILES)
+        self.assertNotIn("/details.html", ui_server.STATIC_FILES)
+        self.assertNotIn("/details.js", ui_server.STATIC_FILES)
+
+
 if __name__ == "__main__":
     unittest.main()

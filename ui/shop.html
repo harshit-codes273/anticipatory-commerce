@@ -9,44 +9,81 @@
 <body>
   <main class="page shop-page">
     <header class="shop-masthead">
-      <h1>Anticipatory Commerce</h1>
+      <div>
+        <h1>Anticipatory Commerce</h1>
+        <p class="subtitle">Live word-by-word search with an Entailment Gate — commits only when 1 product remains.</p>
+      </div>
     </header>
 
     <section class="search-hero">
       <form id="shop-form" class="hero-form">
         <label for="request-input" class="sr-only">What are you looking for?</label>
-        <input id="request-input" class="hero-input" type="text" placeholder="Describe what you want, e.g. black Pacevo running shoes size 9 under 4000" autocomplete="off">
+        <input id="request-input" class="hero-input" type="text" placeholder="Start typing, e.g. I want black Pacevo running shoes size 9 under 4000" autocomplete="off">
         <button id="btn-find" class="btn btn-primary hero-btn" type="submit">Find</button>
         <button id="btn-clear" class="btn hero-btn" type="button">Clear</button>
       </form>
 
       <div class="hero-examples">
         <span class="samples-label">Try:</span>
+        <button class="sample-btn" type="button" data-text="I want black Pacevo running shoes size nine under four thousand">Exact early commit</button>
         <button class="sample-btn" type="button" data-text="black sneakers">black sneakers</button>
-        <button class="sample-btn" type="button" data-text="white kurta size L">white kurta size L</button>
-        <button class="sample-btn" type="button" data-text="silver watch under 5000">silver watch under 5000</button>
-        <button class="sample-btn" type="button" data-text="shoe black size 12">shoe black size 12</button>
-        <button class="sample-btn" type="button" data-text="I want black Pacevo running shoes size nine under four thousand for my brother please">black Pacevo running shoes size nine under four thousand for my brother please</button>
+        <button class="sample-btn" type="button" data-text="white sneakers">white sneakers</button>
+        <button class="sample-btn" type="button" data-text="black shoes chahiye">black shoes chahiye</button>
+        <button class="sample-btn" type="button" data-text="red colour ka t-shirt">red colour ka t-shirt</button>
+        <button class="sample-btn" type="button" data-text="size 8 ke shoes">size 8 ke shoes</button>
+        <button class="sample-btn" type="button" data-text="under 2000 sneakers">under 2000 sneakers</button>
       </div>
     </section>
 
-    <!-- Result appears above the fold, before Understood Details -->
-    <section class="shop-result-area" aria-live="polite">
-      <div id="shop-empty" class="empty-state">
-        <p class="empty-title">Tell us what you are looking for.</p>
-        <p class="empty-hint">Include colour, size, brand, or budget in plain words — results update as you type.</p>
+    <!-- Live Product Funnel & Entailment Gate Status -->
+    <section id="funnel-section" class="funnel-panel">
+      <div class="funnel-header">
+        <div class="funnel-title-group">
+          <span class="section-label">Live Catalogue Funnel</span>
+          <span id="funnel-summary" class="funnel-summary">1,074 products in catalogue</span>
+        </div>
+        <div id="gate-badge" class="gate-badge gate-waiting">
+          <span class="gate-dot" aria-hidden="true"></span>
+          <span id="gate-badge-text">WAITING</span>
+        </div>
       </div>
 
-      <div id="shop-reading" class="reading-state hidden">Reading your request...</div>
+      <div id="funnel-track" class="funnel-track" aria-live="polite">
+        <div class="funnel-stage">
+          <div class="funnel-count">1074</div>
+          <div class="funnel-tag">All products</div>
+        </div>
+      </div>
 
-      <!-- Catalogue entry for an exact match (or early commit) -->
+      <div class="funnel-bar-bg" aria-hidden="true">
+        <div id="funnel-bar-fill" class="funnel-bar-fill" style="width: 100%;"></div>
+      </div>
+    </section>
+
+    <!-- Understood Details -->
+    <section id="understood-section" class="understood-bar hidden">
+      <span class="understood-label">Understood:</span>
+      <div id="understood-chips" class="chips-row"></div>
+    </section>
+
+    <!-- Live Recommendation Area -->
+    <section class="shop-result-area" aria-live="polite">
+      <div id="shop-empty" class="empty-state">
+        <p class="empty-title">Start typing what you are looking for.</p>
+        <p class="empty-hint">Results narrow down in real time after every word — supports English and Hindi-English queries.</p>
+      </div>
+
+      <!-- Committed Unique Product (Gate = COMMIT) -->
       <article id="catalogue-entry" class="catalogue-entry hidden">
+        <div id="entry-visual" class="product-visual product-visual-lg" aria-hidden="true"></div>
         <div class="entry-main">
           <div class="entry-meta">
             <span id="entry-brand" class="entry-brand"></span>
-            <span id="entry-early-note" class="early-note hidden">Found before you finished typing</span>
+            <span id="entry-category" class="entry-category"></span>
+            <span id="entry-early-note" class="early-note hidden">Committed before you finished typing</span>
           </div>
           <h2 id="entry-title" class="entry-title"></h2>
+          <p id="entry-desc" class="entry-desc"></p>
           <div class="entry-specs">
             <span class="spec-item">
               <span id="entry-swatch" class="colour-swatch" aria-hidden="true"></span>
@@ -55,30 +92,39 @@
             <span class="spec-sep" aria-hidden="true">·</span>
             <span id="entry-size" class="spec-item"></span>
           </div>
+          <ul id="entry-reasons" class="commit-reasons hidden"></ul>
         </div>
         <div class="entry-price-col">
           <span id="entry-price" class="entry-price"></span>
         </div>
       </article>
 
-      <!-- Status message for several matches, no exact match, or not understood -->
+      <!-- Multiple Matching Products (Gate = WAITING) -->
+      <div id="live-matches-box" class="matches-section hidden">
+        <div class="matches-header">
+          <span id="live-matches-title" class="section-label">Matching Products</span>
+          <span id="live-matches-hint" class="matches-hint">Keep typing to narrow down to 1 product</span>
+        </div>
+        <div id="live-matches-grid" class="matches-grid"></div>
+      </div>
+
+      <!-- Status message for no exact match or not understood -->
       <div id="shop-status-box" class="status-panel hidden">
         <p id="shop-status-msg" class="status-msg"></p>
         <p id="shop-typos" class="final-note hidden"></p>
       </div>
 
-      <!-- Closest options side by side -->
+      <!-- Closest options when 0 exact matches -->
       <div id="shop-alts-box" class="alts-section hidden">
         <div class="section-label">Closest Options — Not an Exact Match</div>
         <div id="shop-alts-grid" class="alts-grid"></div>
       </div>
     </section>
 
-    <!-- Understood Details as a compact row of labels -->
-    <section id="understood-section" class="understood-bar hidden">
-      <span class="understood-label">Understood:</span>
-      <div id="understood-chips" class="chips-row"></div>
-    </section>
+    <!-- Compact Entailment Gate Explanation -->
+    <footer class="gate-explainer">
+      <strong>How the Entailment Gate works:</strong> After every word you type, constraints are extracted and checked against all <span id="explainer-total">1,074</span> catalogue products. While multiple products remain, the system stays in <strong>WAITING</strong> and updates live options. It <strong>COMMITS</strong> only when <strong>exactly 1</strong> valid product remains — and immediately resets if a correction invalidates it.
+    </footer>
   </main>
   <script src="/shop.js"></script>
 </body>
